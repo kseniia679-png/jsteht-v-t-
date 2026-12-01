@@ -1,0 +1,170 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loppuprojekti</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #eef5fc;
+      color: #0f2942;
+    }
+    form, .suodattimet {
+      margin-bottom: 16px;
+    }
+    input, select, button {
+      padding: 8px 12px;
+      font-size: 15px;
+      margin-right: 6px;
+    }
+    button {
+      background: #1d6fa5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.aktiivinen {
+      background: #0c3c5c;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: white;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .valmis span {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tehtävälista</h1>
+
+  <form id="lomake">
+    <input id="teksti" type="text" placeholder="Kirjoita tehtävä..." />
+    <select id="prioriteetti">
+      <option value="matala">Matala</option>
+      <option value="normaali" selected>Normaali</option>
+      <option value="korkea">Korkea</option>
+    </select>
+    <button type="submit">Lisää</button>
+  </form>
+
+  <div class="suodattimet">
+    <button type="button" class="suodatin aktiivinen" data-filter="kaikki">Kaikki</button>
+    <button type="button" class="suodatin" data-filter="kesken">Kesken</button>
+    <button type="button" class="suodatin" data-filter="tehdyt">Tehdyt</button>
+    <button type="button" id="poistaTehdyt">Poista tehdyt</button>
+  </div>
+
+  <ul id="lista"></ul>
+  <p id="maara">Tehtäviä: 0</p>
+
+  <script>
+    const AVAIN = "loppuprojekti-tehtavat";
+    let tehtavat = JSON.parse(localStorage.getItem(AVAIN) || "[]");
+    let suodatin = "kaikki";
+
+    const lomake = document.querySelector("#lomake");
+    const tekstiInput = document.querySelector("#teksti");
+    const prioSelect = document.querySelector("#prioriteetti");
+    const lista = document.querySelector("#lista");
+    const maara = document.querySelector("#maara");
+
+    function tallennaJaPiirra() {
+      localStorage.setItem(AVAIN, JSON.stringify(tehtavat));
+      piirra();
+    }
+
+    function piirra() {
+      lista.innerHTML = "";
+
+      const naytettavat = tehtavat.filter((t) => {
+        if (suodatin === "kesken") return !t.tehty;
+        if (suodatin === "tehdyt") return t.tehty;
+        return true;
+      });
+
+      naytettavat.forEach((t) => {
+        const li = document.createElement("li");
+        if (t.tehty) li.classList.add("valmis");
+
+        const vasen = document.createElement("div");
+        const ruutu = document.createElement("input");
+        ruutu.type = "checkbox";
+        ruutu.checked = t.tehty;
+        ruutu.addEventListener("change", () => {
+          t.tehty = ruutu.checked;
+          tallennaJaPiirra();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = ` ${t.teksti} (${t.prioriteetti})`;
+
+        vasen.append(ruutu, span);
+
+        const poistaNappi = document.createElement("button");
+        poistaNappi.type = "button";
+        poistaNappi.textContent = "Poista";
+        poistaNappi.addEventListener("click", () => {
+          tehtavat = tehtavat.filter((item) => item.id !== t.id);
+          tallennaJaPiirra();
+        });
+
+        li.append(vasen, poistaNappi);
+        lista.appendChild(li);
+      });
+
+      maara.textContent = `Tehtäviä: ${naytettavat.length}`;
+    }
+
+    lomake.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const teksti = tekstiInput.value.trim();
+      if (!teksti) return;
+
+      tehtavat.push({
+        id: Date.now() + Math.random(),
+        teksti,
+        prioriteetti: prioSelect.value,
+        tehty: false,
+      });
+
+      tekstiInput.value = "";
+      tallennaJaPiirra();
+    });
+
+    document.querySelectorAll(".suodatin").forEach((nappi) => {
+      nappi.addEventListener("click", () => {
+        suodatin = nappi.dataset.filter;
+        document.querySelectorAll(".suodatin").forEach((b) => b.classList.remove("aktiivinen"));
+        nappi.classList.add("aktiivinen");
+        piirra();
+      });
+    });
+
+    document.querySelector("#poistaTehdyt").addEventListener("click", () => {
+      tehtavat = tehtavat.filter((t) => !t.tehty);
+      tallennaJaPiirra();
+    });
+
+    piirra();
+  </script>
+</body>
+</html>
