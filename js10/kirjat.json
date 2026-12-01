@@ -1,0 +1,9 @@
+
+
+
+[
+  { "id": 1, "nimi": "Seitsemän veljestä", "kirjailija": "Aleksis Kivi", "vuosi": 1870 },
+  { "id": 2, "nimi": "Tuntematon sotilas", "kirjailija": "Väinö Linna", "vuosi": 1954 },
+  { "id": 3, "nimi": "Sinuhe egyptiläinen", "kirjailija": "Mika Waltari", "vuosi": 1945 },
+  { "id": 4, "nimi": "Muumipeikko ja pyrstötähti", "kirjailija": "Tove Jansson", "vuosi": 1946 }
+]
