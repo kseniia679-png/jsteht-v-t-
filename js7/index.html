@@ -1,0 +1,37 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tehtävälista</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>Tehtävälista</h1>
+
+    <div class="controls">
+      <input id="uusi" type="text" placeholder="Kirjoita uusi tehtävä...">
+      <button id="lisaa" type="button">Lisää</button>
+      <button id="poista-tehdyt" type="button">Poista tehdyt</button>
+    </div>
+
+    <ul id="tehtavat"></ul>
+    <p id="tila" aria-live="polite"></p>
+  </main>
+
+  <template id="tehtava-malli">
+    <li class="tehtava">
+      <label class="tehtava-rivi">
+        <input type="checkbox" class="valmis-checkbox">
+        <span class="tehtava-teksti"></span>
+      </label>
+      <button type="button" class="poista-nappi" aria-label="Poista tehtävä">Poista</button>
+    </li>
+  </template>
+</body>
+</html>
