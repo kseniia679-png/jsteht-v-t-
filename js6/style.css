@@ -1,0 +1,24 @@
+
+
+
+.valittu {
+  background: #cde7ff;
+}
+
+li {
+  cursor: pointer;
+}
+
+body.tumma {
+  background-color: #121a24;
+  color: #e8f1f8;
+}
+
+.yli-rajan {
+  color: #d92d20;
+  font-weight: bold;
+}
+
+.osio {
+  margin-bottom: 20px;
+}
