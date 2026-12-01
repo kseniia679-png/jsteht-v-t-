@@ -1,0 +1,137 @@
+
+
+
+:root {
+  --bg: #eef5fc;
+  --surface: #ffffff;
+  --text: #0f2942;
+  --accent: #1d6fa5;
+  --accent-hover: #14537d;
+  --border: #c4daef;
+}
+
+body.tumma {
+  --bg: #0b192c;
+  --surface: #13294b;
+  --text: #e6f1ff;
+  --accent: #3b9ae1;
+  --accent-hover: #2979b8;
+  --border: #254b70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.yla-rivi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--accent);
+}
+
+form {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+button {
+  padding: 9px 16px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+.tila-viesti {
+  min-height: 20px;
+  margin: 12px 0;
+  color: #c92a2a;
+  font-weight: bold;
+}
+
+#tehtavalista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tehtava-rivi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.prio {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.prio-matala {
+  background-color: #d0ebff;
+  color: #1864ab;
+}
+
+.prio-normaali {
+  background-color: #a5d8ff;
+  color: #104e8b;
+}
+
+.prio-korkea {
+  background-color: #ffe3e3;
+  color: #c92a2a;
+}

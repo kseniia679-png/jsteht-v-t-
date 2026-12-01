@@ -1,0 +1,49 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osa 9 — Tallennus ja storage</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="yla-rivi">
+      <h1>Tehtävälista (Osa 9)</h1>
+      <button id="teema-nappi" type="button">Vaihda teema</button>
+    </div>
+
+    <form id="tehtavalomake">
+      <label>
+        Tehtävä
+        <input
+          id="tehtava-syote"
+          name="tehtava"
+          type="text"
+          required
+          maxlength="80"
+          placeholder="Kirjoita tehtävä..."
+        />
+      </label>
+
+      <label>
+        Prioriteetti
+        <select name="prioriteetti">
+          <option value="matala">Matala</option>
+          <option value="normaali" selected>Normaali</option>
+          <option value="korkea">Korkea</option>
+        </select>
+      </label>
+
+      <button type="submit">Lisää tehtävä</button>
+    </form>
+
+    <p id="tila-viesti" class="tila-viesti"></p>
+    <ul id="tehtavalista"></ul>
+  </main>
+</body>
+</html>
