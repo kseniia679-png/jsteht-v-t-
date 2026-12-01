@@ -1,0 +1,110 @@
+
+
+
+:root {
+  --bg: #f4f8fc;
+  --surface: #ffffff;
+  --text: #0f2942;
+  --accent: #1d6fa5;
+  --accent-hover: #14547d;
+  --border: #c5d9ed;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+h1, h2 {
+  color: var(--accent);
+}
+
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  margin-top: 14px;
+  padding: 9px 16px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.virhe {
+  color: #c92a2a;
+  font-size: 14px;
+  margin: 4px 0 0;
+  min-height: 18px;
+}
+
+.valittu {
+  background: #cde7ff;
+}
+
+li {
+  cursor: pointer;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.prio {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.prio-matala {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.prio-normaali {
+  background: #d0ebff;
+  color: #1864ab;
+}
+
+.prio-korkea {
+  background: #ffe3e3;
+  color: #c92a2a;
+}

@@ -1,0 +1,71 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osa 8</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <h1>Ilmoittautuminen</h1>
+
+  <form id="lomake" novalidate>
+    <label>
+      Nimi
+      <input name="nimi" type="text" required />
+    </label>
+    <p class="virhe" data-virhe="nimi"></p>
+
+    <label>
+      Sähköposti
+      <input name="email" type="email" required />
+    </label>
+    <p class="virhe" data-virhe="email"></p>
+
+    <label>
+      Kurssi
+      <input name="kurssi" type="text" value="JavaScript" required />
+    </label>
+    <p class="virhe" data-virhe="kurssi"></p>
+
+    <button type="submit" disabled>Lähetä</button>
+    <p id="ilmoitus"></p>
+  </form>
+
+  <h2>Osallistujat</h2>
+  <ul id="osallistujat"></ul>
+
+  <hr />
+
+  <h2>Tehtävälista</h2>
+  <form id="tehtavalomake">
+    <label>
+      Tehtävä
+      <input
+        name="tehtava"
+        type="text"
+        required
+        maxlength="80"
+        placeholder="Kirjoita tehtävä..."
+      />
+    </label>
+
+    <label>
+      Prioriteetti
+      <select name="prioriteetti">
+        <option value="matala">Matala</option>
+        <option value="normaali" selected>Normaali</option>
+        <option value="korkea">Korkea</option>
+      </select>
+    </label>
+
+    <button type="submit">Lisää tehtävä</button>
+  </form>
+
+  <ul id="tehtavalista"></ul>
+</body>
+</html>
